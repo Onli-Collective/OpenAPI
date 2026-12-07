@@ -12,6 +12,14 @@ use serde::{Deserialize, Serialize};
 #[serde(try_from = "String", into = "String")]
 pub struct HttpStatusCode(Range<u16>);
 
+impl std::ops::Deref for HttpStatusCode {
+    type Target = Range<u16>;
+
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
+}
+
 impl TryFrom<String> for HttpStatusCode {
     type Error = String;
 

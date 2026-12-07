@@ -9,7 +9,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 pub struct OpenApi {
     // TODO: maybe make this the semver thingy...
     /// **REQUIRED**. This String **MUST** be the [semantic version number](https://semver.org/spec/v2.0.0.html) of the [OpenAPI Specification version](https://spec.openapis.org/oas/v3.0.3.html#versions)
-    /// that the OpenAPI document uses.
+    /// that the OpenAPI document uses.\
     ///
     /// The [`openapi`](Self::openapi) field **SHOULD** be used by tooling specifications and clients to interpret the OpenAPI document. This is *not* related to the API [info.version](Info::version) String.
     #[serde(rename = "openapi")]
@@ -182,6 +182,14 @@ pub struct Components {
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Deserialize, Serialize)]
 #[serde(try_from = "String", into = "String")]
 pub struct ComponentKey(String);
+
+impl Deref for ComponentKey {
+    type Target = String;
+
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
+}
 
 impl From<ComponentKey> for String {
     fn from(value: ComponentKey) -> String {

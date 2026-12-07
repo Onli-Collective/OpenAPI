@@ -5,6 +5,7 @@ pub mod extensions;
 pub mod path;
 pub mod reference;
 pub mod utils;
+pub mod visit;
 
 pub use document::*;
 pub use ext::json_pointer;
