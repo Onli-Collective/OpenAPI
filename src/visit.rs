@@ -6,8 +6,7 @@ use crate::{Either, Reference, ReferenceOr};
 
 type ControlFlow = std::ops::ControlFlow<()>;
 
-#[doc(hidden)]
-trait Node: Sized {
+pub trait Node: Sized {
     fn accept<V: Visit + ?Sized>(&self, v: &mut V) -> ControlFlow;
     fn accept_mut<V: VisitMut + ?Sized>(&mut self, v: &mut V) -> ControlFlow;
 }
